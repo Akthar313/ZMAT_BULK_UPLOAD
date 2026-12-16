@@ -1,0 +1,5 @@
+CLASS zbp_ma_r_uploadlog DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zma_r_uploadlog.
+ENDCLASS.
+
+CLASS zbp_ma_r_uploadlog IMPLEMENTATION.
+ENDCLASS.

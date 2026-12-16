@@ -1,0 +1,26 @@
+managed implementation in class zbp_ma_r_matprice unique;
+strict ( 2 );
+
+define behavior for zma_r_matprice alias matprice_i
+persistent table zmat_matprice
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) Material, Plant;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt;
+
+  mapping for zmat_matprice
+    {
+      Material      = material;
+      Plant         = plant;
+      Price         = price;
+      Currency      = currency;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedAt = last_changed_at;
+    }
+}

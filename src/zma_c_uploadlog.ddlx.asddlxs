@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Error Log',
+    typeNamePlural: 'Error Logs',
+    title: {
+      type: #STANDARD,
+      value: 'UploadId'
+    },
+    description: {
+      value: 'Message'
+    }
+  }
+}
+annotate entity ZMA_C_UPLOADLOG with
+{
+  @UI.facet: [
+      {
+        id: 'ErrorLogs',
+        purpose: #STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        label: 'Error Log',
+        position: 10
+      } ]
+
+  @UI.identification: [{ position: 5, label: 'Upload ID' }]
+  @UI.lineItem: [{ position: 5, cssDefault.width: '18rem' }]
+  UploadId;
+
+  @UI.identification: [{ position: 10, label: 'Row no' }]
+  @UI.lineItem: [{ position: 10, cssDefault.width: '5rem' }]
+  RowNumber;
+
+  @UI.identification: [{ position: 20, label: 'Material' }]
+  @UI.lineItem: [{ position: 20, cssDefault.width: '5rem' }]
+  Material;
+
+  @UI.identification: [{ position: 30, label: 'Plant' }]
+  @UI.lineItem: [{ position: 30, cssDefault.width: '5rem' }]
+  Plant;
+
+  @UI.identification: [{ position: 40, label: 'Price' }]
+  @UI.lineItem: [{ position: 40, cssDefault.width: '5rem' }]
+  Price;
+
+  @UI.identification: [{ position: 50, label: 'Currency' }]
+  //  @UI.lineItem: [{ position: 50 }]
+  Currency;
+
+  @UI.identification: [{ position: 60, label: 'Status' }]
+  @UI.lineItem: [{ position: 60, cssDefault.width: '5rem', importance: #HIGH }]
+  Status;
+
+  @UI.identification: [{ position: 70, label: 'Message' }]
+  @UI.lineItem: [{ position: 70, cssDefault.width: '20rem', importance: #HIGH }]
+  Message;
+}

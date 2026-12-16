@@ -1,0 +1,6 @@
+@EndUserText.label: 'SDEF for MATERIAL PRICE UPLOAD'
+define service ZMA_MATPRICE_SD {
+  expose zma_c_matprice  as MaterialPrice;
+  expose ZMA_C_UPLOAD    as Upload;
+  expose ZMA_C_UPLOADLOG as UploadLog;
+}

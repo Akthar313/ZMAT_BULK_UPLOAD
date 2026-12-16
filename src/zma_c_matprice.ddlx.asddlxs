@@ -1,0 +1,59 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Material Price',
+    typeNamePlural: 'Material Prices',
+    title: {
+      type: #STANDARD,
+      value: 'Material'
+    },
+    description: {
+      value: 'Plant'
+    }
+  }
+}
+annotate view zma_c_matprice with
+{
+  @UI.facet: [
+      {
+        id: 'MaterialPrice',
+        purpose: #STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        label: 'Material price',
+        position: 10
+        }
+    ]
+
+  @UI: {
+    lineItem: [ { position: 10, importance: #HIGH } ],
+    identification: [ { position: 10, importance: #HIGH, label: 'Material' } ]
+  }
+  Material;
+
+  @UI: {
+    lineItem: [ { position: 20, importance: #HIGH } ],
+    identification: [ { position: 20, importance: #HIGH, label: 'Plant' } ]
+  }
+  Plant;
+
+  @UI: {
+    lineItem: [ { position: 30, importance: #HIGH } ],
+    identification: [ { position: 30, importance: #HIGH, label: 'Price' } ]
+  }
+  Price;
+
+  @UI: {
+    identification: [ { position: 40, importance: #HIGH, label: 'Currency' } ]
+  }
+  Currency;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedAt;
+
+
+}

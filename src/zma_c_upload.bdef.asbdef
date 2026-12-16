@@ -1,0 +1,24 @@
+projection;
+strict ( 2 );
+use side effects;
+define behavior for ZMA_C_UPLOAD alias upload_c
+{
+  use create;
+  use update;
+  use delete;
+
+  use action ProcessUpload;
+
+  use association _UploadLog;
+//  {
+//    create;
+//  }
+}
+
+define behavior for ZMA_C_UPLOADLOG alias uploadLog_C
+{
+//  use update;
+//  use delete;
+
+  use association _Upload;
+}

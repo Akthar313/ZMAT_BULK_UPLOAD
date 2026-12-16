@@ -1,0 +1,86 @@
+managed implementation in class zbp_ma_r_upload unique;
+strict ( 2 );
+
+define behavior for ZMA_R_UPLOAD alias upload_i
+persistent table zmat_upload
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete;
+  field ( numbering : managed, readonly ) UploadId;
+
+  field ( readonly ) Status,
+  TotalRows,
+  SuccessRows,
+  ErrorRows,
+  CreatedBy,
+  CreatedAt,
+  LastChangedAt;
+
+  field ( features : instance ) FileName,
+  MimeType,
+  FileContent;
+
+  action ( features : instance ) ProcessUpload result [1] $self;
+
+  side effects
+  {
+    action ProcessUpload affects
+        field Status,
+        field TotalRows,
+        field SuccessRows,
+        field ErrorRows,
+        entity _UploadLog;
+  }
+
+  association _UploadLog
+  {
+    create;
+  }
+
+  mapping for zmat_upload
+    {
+      UploadId      = upload_id;
+      FileName      = file_name;
+      MimeType      = mime_type;
+      FileContent   = file_content;
+      Status        = status;
+      TotalRows     = total_rows;
+      SuccessRows   = success_rows;
+      ErrorRows     = error_rows;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedAt = last_changed_at;
+    }
+}
+
+define behavior for ZMA_R_UPLOADLOG alias uploadLog_i
+persistent table zmat_uploadlog
+lock dependent by _Upload
+authorization dependent by _Upload
+{
+  //  update;
+  delete;
+
+  field ( readonly : update )
+  UploadId,
+  RowNumber;
+
+  association _Upload;
+
+  mapping for zmat_uploadlog
+    {
+      UploadId  = upload_id;
+      RowNumber = row_number;
+      Material  = material;
+      Plant     = plant;
+      Price     = price;
+      Currency  = currency;
+      Status    = status;
+      Message   = message;
+    }
+
+}

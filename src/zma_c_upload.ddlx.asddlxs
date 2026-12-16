@@ -1,0 +1,92 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Upload Request',
+    typeNamePlural: 'Upload Requests',
+    title: {
+      type: #STANDARD,
+      value: 'UploadId'
+    },
+    description: {
+      value: 'FileName'
+    }
+  }
+}
+
+annotate view ZMA_C_UPLOAD with
+{
+  @UI.facet: [
+    {
+      id: 'UploadDetails',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Upload Details',
+      position: 10
+    },
+  {
+    id: 'UploadLogs',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Error Logs',
+    position: 20,
+    targetElement: '_UploadLog'
+  }
+  ]
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH, cssDefault.width: '18rem' },
+      { type: #FOR_ACTION,
+        dataAction: 'ProcessUpload',
+        label: 'Process Upload',
+        position: 70
+      }
+    ],
+    identification: [
+      { position: 10, label: 'UUID' },
+        {
+          type: #FOR_ACTION,
+          dataAction: 'ProcessUpload',
+          label: 'Process Upload',
+          position: 80
+        }
+    ]
+  }
+  UploadId;
+
+  @UI.lineItem: [{ position: 20, cssDefault.width: '10rem' }]
+  @UI.identification: [{ position: 20, label: 'File Name' }]
+  FileName;
+
+  @UI.identification: [{ position: 30, label: 'File Content' }]
+  FileContent;
+
+  @UI.lineItem: [{ position: 30, cssDefault.width: '15rem' }]
+  @UI.identification: [{ position: 40, label: 'Status' }]
+  Status;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 50, label: 'Total Rows' }]
+  TotalRows;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 60, label: 'Success Rows' }]
+  SuccessRows;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 70, label: 'Error Rows' }]
+  ErrorRows;
+
+  @UI.hidden: true
+  MimeType;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}
