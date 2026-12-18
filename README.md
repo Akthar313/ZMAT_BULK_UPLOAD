@@ -1,6 +1,6 @@
-# RAP V2-Based Material Price Bulk Upload Application
+# RAP-Based Material Price Bulk Upload Application
 
-A SAP ABAP RESTful Application Programming Model (RAP) V2 application for uploading and processing material price data in bulk using Excel files.
+A SAP ABAP RESTful Application Programming Model (RAP) application for uploading and processing material price data in bulk using Excel files.
 
 The application allows users to upload an Excel spreadsheet containing material pricing information, validate the uploaded records, process valid entries, and monitor the processing results through a detailed upload log.
 
@@ -32,7 +32,7 @@ Users can:
 | SAP ABAP | ABAP 7.5+ syntax |
 | Application Architecture | ABAP RESTful Application Programming Model |
 | User Interface | SAP Fiori Elements |
-| Service | OData |
+| Service | OData V2 |
 | Excel Processing | XCO XLSX Library |
 | Data Persistence | ABAP Dictionary Tables |
 | Business Logic | RAP Behavior Implementation |
@@ -302,6 +302,6 @@ The application is intended as a demonstration of RAP architecture, Excel integr
 
 ## Author
 
-**SAP ABAP RAP V2 – Material Price Bulk Upload Application**
+**SAP ABAP RAP– Material Price Bulk Upload Application**
 
-Built using modern ABAP and the SAP RESTful Application Programming V2 Model.
+Built using modern ABAP and the SAP RESTful Application Programming Model.
