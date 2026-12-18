@@ -1,3 +1,5 @@
+<img width="956" height="374" alt="image" src="https://github.com/user-attachments/assets/611160e8-5ca6-4306-a484-4248f13769c7" />
+
 # RAP-Based Material Price Bulk Upload Application
 
 A SAP ABAP RESTful Application Programming Model (RAP) application for uploading and processing material price data in bulk using Excel files.
