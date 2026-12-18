@@ -1,5 +1,3 @@
-<img width="956" height="374" alt="image" src="https://github.com/user-attachments/assets/611160e8-5ca6-4306-a484-4248f13769c7" />
-
 # RAP-Based Material Price Bulk Upload Application
 
 A SAP ABAP RESTful Application Programming Model (RAP) application for uploading and processing material price data in bulk using Excel files.
@@ -7,7 +5,7 @@ A SAP ABAP RESTful Application Programming Model (RAP) application for uploading
 The application allows users to upload an Excel spreadsheet containing material pricing information, validate the uploaded records, process valid entries, and monitor the processing results through a detailed upload log.
 
 This project demonstrates the implementation of a practical bulk-upload solution using modern ABAP, RAP, Fiori Elements, and SAP's XCO XLSX library.
-
+<img width="956" height="374" alt="image" src="https://github.com/user-attachments/assets/611160e8-5ca6-4306-a484-4248f13769c7" />
 ---
 
 ## 1. Project Overview
